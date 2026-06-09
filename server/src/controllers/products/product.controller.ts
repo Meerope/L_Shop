@@ -6,6 +6,7 @@ import { DB_PATHS, JWT_SECRET } from "../../config/db.config.ts";
 import { catchAsync } from "../../utils/catchAsync.ts";
 import { getActiveTags } from "../../utils/recommendation.ts";
 import jwt from "jsonwebtoken";
+import { v4 as uuid } from "uuid";
 
 /**
  * Retrieves list of products from database.
@@ -205,4 +206,61 @@ export const deleteProduct = catchAsync(async (req: Request, res: Response) => {
 
     return res.json({ message: "Product deleted successfully" });
 });
+
+/**
+ * Adds a review/comment to a product and updates its average rating.
+ */
+export const addReview = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const { text, rating } = req.body;
+
+    const ratingNum = Number(rating);
+    if (!text || isNaN(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+        return res.status(400).json({ message: "Invalid review text or rating (must be 1-5)" });
+    }
+
+    const userId = req.user?.id;
+    const userName = req.user?.name;
+    if (!userId || !userName) {
+        return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const products = await readJSON<Product[]>(DB_PATHS.PRODUCTS);
+    const product = products.find(p => p.id === id);
+
+    if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+    }
+
+    if (!product.comments) {
+        product.comments = [];
+    }
+
+    const newComment = {
+        id: uuid(),
+        userId,
+        userName,
+        text,
+        rating: ratingNum,
+        date: new Date().toISOString()
+    };
+
+    product.comments.push(newComment);
+
+    // Update overall product rating
+    const oldCount = product.rating?.count || 0;
+    const oldRate = product.rating?.rate || 0;
+    const newCount = oldCount + 1;
+    const newRate = ((oldRate * oldCount) + ratingNum) / newCount;
+
+    product.rating = {
+        rate: Number(newRate.toFixed(2)),
+        count: newCount
+    };
+
+    await writeJSON(DB_PATHS.PRODUCTS, products);
+
+    return res.status(201).json({ message: "Review added", product });
+});
+
 

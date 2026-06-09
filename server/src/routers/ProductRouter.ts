@@ -185,4 +185,45 @@ router.post('/:id/like', authMiddleware, controller.likeProduct);
 router.put('/:id', authMiddleware, requireRole(['host']), controller.updateProduct);
 router.delete('/:id', authMiddleware, requireRole(['host']), controller.deleteProduct);
 
+/**
+ * @openapi
+ * /api/products/{id}/reviews:
+ *   post:
+ *     summary: Добавление отзыва к товару
+ *     description: Добавляет новый отзыв (комментарий и оценку от 1 до 5) к товару и пересчитывает его рейтинг. Требует авторизации.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Идентификатор товара
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - text
+ *               - rating
+ *             properties:
+ *               text:
+ *                 type: string
+ *               rating:
+ *                 type: integer
+ *                 minimum: 1
+ *                 maximum: 5
+ *     responses:
+ *       201:
+ *         description: Отзыв успешно добавлен
+ *       400:
+ *         description: Некорректные параметры
+ *       401:
+ *         description: Пользователь не авторизован
+ *       404:
+ *         description: Товар не найден
+ */
+router.post('/:id/reviews', authMiddleware, controller.addReview);
+
 export default router;
