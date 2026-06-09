@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useProducts } from '../hooks/useProducts';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 import { useNavigate } from 'react-router-dom';
 import { Product } from '../types';
 
 const Home: React.FC = () => {
   const { products, loading, error } = useProducts();
   const { user } = useAuth();
+  const { items, addToCart, removeFromCart } = useCart();
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -53,14 +55,7 @@ const Home: React.FC = () => {
       navigate('/register');
       return;
     }
-    // Cart Context will be linked here in the next commit
-    // For now, check if global CartContext trigger is available
-    const win = window as any;
-    if (win.addToCart) {
-      win.addToCart(product);
-    } else {
-      alert(`Товар "${product.title}" добавлен! (Будет связано с контекстом в следующем коммите)`);
-    }
+    addToCart(product);
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '3rem' }}>Загрузка каталога товаров...</div>;
@@ -68,15 +63,9 @@ const Home: React.FC = () => {
 
   const categories = ['All', ...Array.from(new Set(products.map(p => p.category)))];
 
-  // Helper to get count of items (stub until CartContext is implemented in next commit)
   const getProductCount = (productId: string): number => {
-    const win = window as any;
-    if (win.getCartItems) {
-      const items = win.getCartItems();
-      const match = items.find((i: any) => i.product.id === productId);
-      return match ? match.count : 0;
-    }
-    return 0;
+    const item = items.find(i => i.product.id === productId);
+    return item ? item.count : 0;
   };
 
   return (
@@ -132,10 +121,7 @@ const Home: React.FC = () => {
               ) : count > 0 ? (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
                   <div className="quantity-controls" style={{ width: '100%', justifyContent: 'space-between' }}>
-                    <button onClick={() => {
-                      const win = window as any;
-                      if (win.removeFromCart) win.removeFromCart(product.id);
-                    }}>−</button>
+                    <button onClick={() => removeFromCart(product.id)}>−</button>
                     <span>{count} шт.</span>
                     <button onClick={() => handleAddToCartClick(product)}>+</button>
                   </div>
