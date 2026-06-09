@@ -9,9 +9,19 @@ import { DB_PATHS, JWT_SECRET } from "../../config/db.config.ts";
 import { registerSchema, loginSchema } from "../../schemas/auth.schema.ts";
 
 const SALT_ROUNDS = 10;
-const COOKIE_MAX_AGE = 600000; // 10 minutes (600,000 ms)
-const ADMIN_COOKIE_MAX_AGE = 1800000; // 30 minutes for host/admin (ЛР15-16)
+const COOKIE_MAX_AGE = 600000; // 10 minutes
+const ADMIN_COOKIE_MAX_AGE = 1800000; // 30 minutes for host/admin
 
+/**
+ * Registers a new user in the system.
+ * Validates the body parameters (name, login, password, email, phone).
+ * Automatically initializes an empty basket for the user.
+ * Generates and sets a session JWT cookie.
+ * 
+ * @param {Request} req - Express request containing registration fields in body.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response with the registered user profile (excluding password).
+ */
 export const register = async (req: Request, res: Response) => {
     const validation = registerSchema.safeParse(req.body);
     if (!validation.success) {
@@ -31,7 +41,6 @@ export const register = async (req: Request, res: Response) => {
 
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
-    // Default role is 'user' unless login is 'admin' or 'host'
     const role = (login.toLowerCase() === 'admin' || login.toLowerCase() === 'host') ? 'host' : 'user';
 
     const newUser: User = {
@@ -64,7 +73,7 @@ export const register = async (req: Request, res: Response) => {
     res.cookie("session", token, {
         httpOnly: true,
         maxAge: maxAge,
-        secure: false, // Localhost development
+        secure: false,
         sameSite: 'strict'
     });
 
@@ -72,6 +81,15 @@ export const register = async (req: Request, res: Response) => {
     return res.status(201).json({ message: "registered", user: userWithoutPassword });
 };
 
+/**
+ * Log in a user by verifying credentials.
+ * Matches password with hashed entry and returns user profile.
+ * Re-issues and sets the JWT session cookie.
+ * 
+ * @param {Request} req - Express request containing login and password in body.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response with the logged-in user profile (excluding password).
+ */
 export const login = async (req: Request, res: Response) => {
     const validation = loginSchema.safeParse(req.body);
     if (!validation.success) {
@@ -110,11 +128,26 @@ export const login = async (req: Request, res: Response) => {
     return res.json({ message: "logged in", user: userWithoutPassword });
 };
 
+/**
+ * Log out the currently authenticated user by clearing the session cookie.
+ * 
+ * @param {Request} req - Express request.
+ * @param {Response} res - Express response helper.
+ * @returns {Response} HTTP response indicating logout success.
+ */
 export const logout = (req: Request, res: Response) => {
     res.clearCookie("session");
     return res.json({ message: "logged out" });
 };
 
+/**
+ * Retrieves the current authenticated user's profile info.
+ * Assumes authMiddleware has run and populated req.user.
+ * 
+ * @param {Request} req - Express request containing populated user info.
+ * @param {Response} res - Express response helper.
+ * @returns {Response} HTTP response with user profile.
+ */
 export const getMe = (req: Request, res: Response) => {
     if (!req.user) {
         return res.status(401).json({ message: "Not authenticated" });

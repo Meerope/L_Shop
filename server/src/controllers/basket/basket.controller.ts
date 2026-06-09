@@ -6,6 +6,14 @@ import { DB_PATHS } from "../../config/db.config.ts";
 import { catchAsync } from "../../utils/catchAsync.ts";
 import { basketSchema } from "../../schemas/basket.schema.ts";
 
+/**
+ * Retrieves the current authenticated user's basket items.
+ * Requires authMiddleware.
+ * 
+ * @param {Request} req - Express request.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response with the array of basket items.
+ */
 export const getBasket = catchAsync(async (req: Request, res: Response) => {
     const baskets = await readJSON<Basket[]>(DB_PATHS.BASKET);
     const userId = req.user?.id;
@@ -16,6 +24,18 @@ export const getBasket = catchAsync(async (req: Request, res: Response) => {
     return res.json(userBasket.basket);
 });
 
+/**
+ * Adds a product to the user's basket, or increments the quantity count if already present.
+ * Requires authMiddleware.
+ * 
+ * Request body:
+ * - productId: string - The ID of the product to add.
+ * - count: number (optional) - The quantity to add. Defaults to 1.
+ * 
+ * @param {Request} req - Express request containing productId in body.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response containing the updated basket items.
+ */
 export const addToBasket = catchAsync(async (req: Request, res: Response) => {
     const validation = basketSchema.safeParse(req.body);
     if (!validation.success) {
@@ -34,7 +54,6 @@ export const addToBasket = catchAsync(async (req: Request, res: Response) => {
     let userBasket = baskets.find(u => u.userId === userId);
 
     if (!userBasket) {
-        // If basket is somehow missing, create it
         userBasket = {
             id: userId!,
             userId: userId!,
@@ -55,6 +74,18 @@ export const addToBasket = catchAsync(async (req: Request, res: Response) => {
     return res.json(userBasket.basket);
 });
 
+/**
+ * Decrements the quantity count of a product in the user's basket.
+ * If the quantity reaches 0 or <= 1, the product is removed from the basket.
+ * Requires authMiddleware.
+ * 
+ * Request body:
+ * - productId: string - The ID of the product.
+ * 
+ * @param {Request} req - Express request containing productId in body.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response containing the updated basket items.
+ */
 export const removeFromBasket = catchAsync(async (req: Request, res: Response) => {
     const { productId } = req.body;
     if (!productId) return res.status(400).json({ message: "Product ID is required" });
@@ -79,6 +110,17 @@ export const removeFromBasket = catchAsync(async (req: Request, res: Response) =
     return res.json(userBasket.basket);
 });
 
+/**
+ * Completely removes a product from the user's basket regardless of count.
+ * Requires authMiddleware.
+ * 
+ * Request body:
+ * - productId: string - The ID of the product.
+ * 
+ * @param {Request} req - Express request containing productId in body.
+ * @param {Response} res - Express response helper.
+ * @returns {Promise<Response>} HTTP response containing the updated basket items.
+ */
 export const deleteFromBasket = catchAsync(async (req: Request, res: Response) => {
     const { productId } = req.body;
     if (!productId) return res.status(400).json({ message: "Product ID is required" });
