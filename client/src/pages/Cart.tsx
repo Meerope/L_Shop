@@ -1,11 +1,13 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Cart: React.FC = () => {
   const { items, addToCart, removeFromCart, deleteFromCart, totalAmount, loading } = useCart();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   if (loading) return <div style={{ padding: '2rem', textAlign: 'center' }}>Загрузка корзины...</div>;
@@ -13,16 +15,16 @@ const Cart: React.FC = () => {
   if (items.length === 0) {
     return (
       <div style={{ padding: '4rem 2rem', textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '1rem' }}>Ваша корзина пуста</h2>
-        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>Самое время что-нибудь купить!</p>
-        <Link to="/" className="btn-primary" style={{ textDecoration: 'none', padding: '0.8rem 2rem' }}>Перейти к покупкам</Link>
+        <h2 style={{ marginBottom: '1rem' }}>{t('cart.empty')}</h2>
+        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem' }}>{t('cart.empty_desc')}</p>
+        <Link to="/" className="btn-primary" style={{ textDecoration: 'none', padding: '0.8rem 2rem' }}>{t('cart.go_shop')}</Link>
       </div>
     );
   }
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-      <h1 style={{ marginBottom: '1.5rem' }}>Корзина</h1>
+      <h1 style={{ marginBottom: '1.5rem' }}>{t('cart.title')}</h1>
       
       <div className="cart-list">
         {items.map(item => (
@@ -50,7 +52,7 @@ const Cart: React.FC = () => {
                   onClick={() => deleteFromCart(item.product.id)}
                   style={{ color: '#dc3545', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', marginTop: '0.3rem', padding: 0 }}
                 >
-                  Удалить
+                  {t('cart.remove')}
                 </button>
               </div>
             </div>
@@ -72,7 +74,7 @@ const Cart: React.FC = () => {
         gap: '1rem'
       }}>
         <div>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Итого к оплате:</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('cart.total')}</span>
           <div style={{ fontSize: '1.8rem', fontWeight: 800 }}>${totalAmount.toFixed(2)}</div>
         </div>
         <button 
@@ -80,7 +82,7 @@ const Cart: React.FC = () => {
           onClick={() => navigate(user ? '/delivery' : '/register')}
           style={{ width: 'auto', padding: '0.8rem 2.5rem' }}
         >
-          {user ? 'Оформить заказ' : 'Войти для оформления'}
+          {user ? t('cart.checkout') : t('cart.login_checkout')}
         </button>
       </div>
     </div>

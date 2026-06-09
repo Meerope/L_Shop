@@ -2,10 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const Header: React.FC = () => {
   const { user, logout } = useAuth();
   const { items } = useCart();
+  const { locale, setLocale, t } = useLanguage();
 
   const cartItemsCount = items.reduce((sum, item) => sum + item.count, 0);
 
@@ -14,9 +16,9 @@ const Header: React.FC = () => {
       <div className="header-container">
         <Link to="/" className="logo">L-Shop</Link>
         <nav>
-          <Link to="/">Товары</Link>
+          <Link to="/">{t('nav.products')}</Link>
           <Link to="/cart" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <span>Корзина</span>
+            <span>{t('nav.cart')}</span>
             {cartItemsCount > 0 && (
               <span style={{ 
                 background: '#dc3545', 
@@ -31,6 +33,39 @@ const Header: React.FC = () => {
               </span>
             )}
           </Link>
+          
+          <div style={{ display: 'flex', gap: '0.2rem', marginLeft: '0.5rem', borderLeft: '1px solid var(--border-color)', paddingLeft: '0.5rem' }}>
+            <button 
+              onClick={() => setLocale('ru')} 
+              style={{ 
+                background: 'none', 
+                border: 'none', 
+                cursor: 'pointer', 
+                fontWeight: locale === 'ru' ? 'bold' : 'normal',
+                color: locale === 'ru' ? 'var(--primary-color)' : 'var(--text-muted)',
+                fontSize: '0.85rem',
+                padding: '0.2rem 0.4rem'
+              }}
+            >
+              RU
+            </button>
+            <span style={{ color: 'var(--border-color)' }}>|</span>
+            <button 
+              onClick={() => setLocale('en')} 
+              style={{ 
+                background: 'none', 
+                border: 'none', 
+                cursor: 'pointer', 
+                fontWeight: locale === 'en' ? 'bold' : 'normal',
+                color: locale === 'en' ? 'var(--primary-color)' : 'var(--text-muted)',
+                fontSize: '0.85rem',
+                padding: '0.2rem 0.4rem'
+              }}
+            >
+              EN
+            </button>
+          </div>
+
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginLeft: '0.5rem' }}>
               <span style={{ fontWeight: 600 }}>{user.name}</span>
@@ -45,7 +80,7 @@ const Header: React.FC = () => {
                   fontSize: '0.9rem' 
                 }}
               >
-                Выйти
+                {t('nav.logout')}
               </button>
             </div>
           ) : (
@@ -59,7 +94,7 @@ const Header: React.FC = () => {
                 borderRadius: '4px' 
               }}
             >
-              Войти
+              {t('nav.login')}
             </Link>
           )}
         </nav>

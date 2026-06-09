@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useProducts } from '../hooks/useProducts';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from 'react-router-dom';
 import { Product } from '../types';
 
@@ -9,6 +10,7 @@ const Home: React.FC = () => {
   const { products, loading, error } = useProducts();
   const { user } = useAuth();
   const { items, addToCart, removeFromCart } = useCart();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -70,12 +72,12 @@ const Home: React.FC = () => {
 
   return (
     <div>
-      <h1 style={{ marginBottom: '1.5rem' }}>Каталог товаров</h1>
+      <h1 style={{ marginBottom: '1.5rem' }}>{t('catalog.title')}</h1>
       
       <div className="filters">
         <input 
           type="text" 
-          placeholder="Поиск товаров..." 
+          placeholder={t('catalog.search')} 
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           style={{ flex: '1 1 250px' }}
@@ -83,14 +85,14 @@ const Home: React.FC = () => {
         
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
           {categories.map(c => (
-            <option key={c} value={c}>{c === 'All' ? 'Все категории' : c}</option>
+            <option key={c} value={c}>{c === 'All' ? t('catalog.all') : c}</option>
           ))}
         </select>
 
         <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
-          <option value="none">Без сортировки</option>
-          <option value="asc">Цена: по возрастанию</option>
-          <option value="desc">Цена: по убыванию</option>
+          <option value="none">{t('catalog.sort.none')}</option>
+          <option value="asc">{t('catalog.sort.asc')}</option>
+          <option value="desc">{t('catalog.sort.desc')}</option>
         </select>
 
         <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 500 }}>
@@ -99,7 +101,7 @@ const Home: React.FC = () => {
             checked={showAvailableOnly} 
             onChange={(e) => setShowAvailableOnly(e.target.checked)} 
           />
-          В наличии
+          {t('catalog.available')}
         </label>
       </div>
 
@@ -116,7 +118,7 @@ const Home: React.FC = () => {
               
               {!product.available ? (
                 <button className="btn-primary" disabled style={{ backgroundColor: '#ccc', cursor: 'not-allowed' }}>
-                  Нет в наличии
+                  {t('catalog.out_of_stock')}
                 </button>
               ) : count > 0 ? (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
@@ -132,7 +134,7 @@ const Home: React.FC = () => {
                   onClick={() => handleAddToCartClick(product)}
                   style={{ marginTop: 'auto' }}
                 >
-                  В корзину
+                  {t('catalog.add_to_cart')}
                 </button>
               )}
             </div>
