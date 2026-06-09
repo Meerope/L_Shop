@@ -17,6 +17,9 @@ const Header: React.FC = () => {
         <Link to="/" className="logo">L-Shop</Link>
         <nav>
           <Link to="/">{t('nav.products')}</Link>
+          {user?.role === 'host' && (
+            <Link to="/admin">{t('nav.admin')}</Link>
+          )}
           <Link to="/cart" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <span>{t('nav.cart')}</span>
             {cartItemsCount > 0 && (
