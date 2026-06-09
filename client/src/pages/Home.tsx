@@ -19,6 +19,7 @@ const Home: React.FC = () => {
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
 
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
+  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
 
   // Apply filters and sorting client-side for immediate reaction
   useEffect(() => {
@@ -76,6 +77,10 @@ const Home: React.FC = () => {
     } catch (err) {
       console.error('Failed to like product:', err);
     }
+  };
+
+  const toggleReviews = (productId: string) => {
+    setExpandedProductId(prev => prev === productId ? null : productId);
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '3rem' }}>Загрузка каталога товаров...</div>;
@@ -157,8 +162,42 @@ const Home: React.FC = () => {
               </button>
               <img src={product.image} alt={product.title} />
               <h3 data-title={product.title}>{product.title}</h3>
+              {product.rating && product.rating.count > 0 && (
+                <div className="product-rating-badge">
+                  ⭐ {product.rating.rate.toFixed(1)} ({product.rating.count})
+                </div>
+              )}
               <p>{product.description}</p>
               <div className="price" data-price={product.price}>${product.price.toFixed(2)}</div>
+              
+              <button 
+                className="reviews-toggle-btn" 
+                onClick={() => toggleReviews(product.id)}
+                style={{ marginBottom: '1rem' }}
+              >
+                {t('reviews.title')} ({product.comments?.length || 0})
+              </button>
+
+              {expandedProductId === product.id && (
+                <div className="reviews-section" style={{ marginBottom: '1rem' }}>
+                  {!product.comments || product.comments.length === 0 ? (
+                    <p style={{ color: 'var(--text-muted)', margin: 0 }}>{t('reviews.no_reviews')}</p>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', maxHeight: '150px', overflowY: 'auto' }}>
+                      {product.comments.map(c => (
+                        <div key={c.id} className="review-item">
+                          <div className="review-header">
+                            <span>{c.userName}</span>
+                            <span className="review-rating">{'★'.repeat(c.rating)}{'☆'.repeat(5 - c.rating)}</span>
+                          </div>
+                          <p className="review-text">{c.text}</p>
+                          <div className="review-date">{new Date(c.date).toLocaleDateString()}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
               
               {!product.available ? (
                 <button className="btn-primary" disabled style={{ backgroundColor: '#ccc', cursor: 'not-allowed' }}>
