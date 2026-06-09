@@ -4,6 +4,7 @@ import type { User } from "../../constants/user.model.ts";
 import { readJSON, writeJSON } from "../../services/FileStorage.ts";
 import { DB_PATHS, JWT_SECRET } from "../../config/db.config.ts";
 import { catchAsync } from "../../utils/catchAsync.ts";
+import { getActiveTags } from "../../utils/recommendation.ts";
 import jwt from "jsonwebtoken";
 
 /**
@@ -53,8 +54,7 @@ export const getProducts = catchAsync(async (req: Request, res: Response) => {
     }
 
     // Recommendation logic with time decay (3 days)
-    const now = new Date().getTime();
-    const DECAY_TIME = 3 * 24 * 60 * 60 * 1000; // 3 days
+    const now = Date.now();
     let activeTags: string[] = [];
 
     const token = req.cookies.session;
@@ -64,12 +64,7 @@ export const getProducts = catchAsync(async (req: Request, res: Response) => {
             const users = await readJSON<User[]>(DB_PATHS.USERS);
             const user = users.find(u => u.id === decoded.id);
             if (user && user.recommendedTags) {
-                activeTags = user.recommendedTags
-                    .filter(t => {
-                        const likedTime = new Date(t.likedAt).getTime();
-                        return (now - likedTime) < DECAY_TIME;
-                    })
-                    .map(t => t.tag);
+                activeTags = getActiveTags(user.recommendedTags, now);
             }
         } catch (err) {
             // Token expired or invalid
