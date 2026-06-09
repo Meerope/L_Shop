@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as controller from '../controllers/products/product.controller.ts';
+import { authMiddleware } from '../controllers/users/auth.middleware.ts';
 
 const router = Router();
 
@@ -53,5 +54,28 @@ const router = Router();
  *         description: Успешно получен список товаров
  */
 router.get('/', controller.getProducts);
+
+/**
+ * @openapi
+ * /api/products/{id}/like:
+ *   post:
+ *     summary: Добавление отметки «Нравится» товару
+ *     description: Добавляет теги товара в список рекомендаций пользователя для персонализации выдачи. Требует авторизации.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Идентификатор товара
+ *     responses:
+ *       200:
+ *         description: Отметка «Нравится» успешно сохранена
+ *       401:
+ *         description: Пользователь не авторизован
+ *       404:
+ *         description: Товар не найден
+ */
+router.post('/:id/like', authMiddleware, controller.likeProduct);
 
 export default router;
