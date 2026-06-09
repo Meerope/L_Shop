@@ -1,0 +1,602 @@
+[
+  {
+    "id": "1",
+    "title": "Classic Cotton T-Shirt - Navy",
+    "price": 19.99,
+    "description": "Comfortable 100% cotton t-shirt, perfect for everyday wear. Machine washable.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 320 },
+    "available": true
+  },
+  {
+    "id": "2",
+    "title": "Running Shoes - Lightweight Mesh",
+    "price": 79.95,
+    "description": "Breathable mesh running shoes with cushioned sole for maximum comfort.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 158 },
+    "available": true
+  },
+  {
+    "id": "3",
+    "title": "Smartwatch with Heart Rate Monitor",
+    "price": 149.99,
+    "description": "Track your fitness and notifications with this stylish smartwatch. Compatible with iOS and Android.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.0, "count": 203 },
+    "available": true
+  },
+  {
+    "id": "4",
+    "title": "Portable Bluetooth Speaker",
+    "price": 39.99,
+    "description": "Waterproof speaker with 12-hour battery life and deep bass. Perfect for outdoor adventures.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 412 },
+    "available": false
+  },
+  {
+    "id": "5",
+    "title": "Leather Backpack - Vintage Brown",
+    "price": 89.99,
+    "description": "Genuine leather backpack with padded laptop sleeve and multiple compartments.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.8, "count": 97 },
+    "available": true
+  },
+  {
+    "id": "6",
+    "title": "Slim Fit Jeans - Dark Blue",
+    "price": 49.50,
+    "description": "Stretchy denim jeans with a modern slim fit. Five-pocket styling.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.1, "count": 276 },
+    "available": true
+  },
+  {
+    "id": "7",
+    "title": "Women's Hoodie - Oversized Fleece",
+    "price": 34.95,
+    "description": "Cozy oversized hoodie with kangaroo pocket. Made from soft fleece.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 189 },
+    "available": true
+  },
+  {
+    "id": "8",
+    "title": "Gold Plated Necklace with Pendant",
+    "price": 129.99,
+    "description": "Elegant gold-plated necklace featuring a delicate pendant. Hypoallergenic.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 64 },
+    "available": true
+  },
+  {
+    "id": "9",
+    "title": "Stainless Steel Ring - Adjustable",
+    "price": 15.99,
+    "description": "Modern adjustable ring made of stainless steel. Fits any finger size.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 3.9, "count": 142 },
+    "available": true
+  },
+  {
+    "id": "10",
+    "title": "Wireless Noise-Cancelling Headphones",
+    "price": 199.99,
+    "description": "Over-ear headphones with active noise cancellation and 30-hour battery life.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 520 },
+    "available": false
+  },
+  {
+    "id": "11",
+    "title": "Mechanical Keyboard RGB",
+    "price": 89.99,
+    "description": "RGB backlit mechanical keyboard with blue switches. Ideal for gaming and typing.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.8, "count": 334 },
+    "available": true
+  },
+  {
+    "id": "12",
+    "title": "Wireless Gaming Mouse",
+    "price": 39.99,
+    "description": "Ergonomic wireless mouse with 6 programmable buttons and adjustable DPI.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 215 },
+    "available": true
+  },
+  {
+    "id": "13",
+    "title": "Ultra HD 4K Monitor 27\"",
+    "price": 329.99,
+    "description": "27-inch 4K UHD monitor with IPS panel and slim bezels. Perfect for designers.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 98 },
+    "available": false
+  },
+  {
+    "id": "14",
+    "title": "Men's Casual Blazer - Gray",
+    "price": 119.99,
+    "description": "Lightweight blazer for a smart casual look. Two-button closure.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.1, "count": 76 },
+    "available": true
+  },
+  {
+    "id": "15",
+    "title": "Women's Summer Dress - Floral",
+    "price": 44.99,
+    "description": "Flowy floral dress with short sleeves and a tie waist. Perfect for warm days.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 212 },
+    "available": true
+  },
+  {
+    "id": "16",
+    "title": "Aviator Sunglasses - Polarized",
+    "price": 79.99,
+    "description": "Classic aviator sunglasses with polarized lenses and UV protection.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 157 },
+    "available": true
+  },
+  {
+    "id": "17",
+    "title": "Leather Wallet - RFID Blocking",
+    "price": 29.99,
+    "description": "Slim leather wallet with RFID blocking technology. Holds up to 6 cards.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 423 },
+    "available": true
+  },
+  {
+    "id": "18",
+    "title": "Silver Hoop Earrings",
+    "price": 24.99,
+    "description": "Classic silver hoop earrings. Lightweight and comfortable for daily wear.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.0, "count": 88 },
+    "available": true
+  },
+  {
+    "id": "19",
+    "title": "Fitness Tracker Band",
+    "price": 49.99,
+    "description": "Water-resistant fitness tracker with heart rate monitor and sleep tracking.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 301 },
+    "available": true
+  },
+  {
+    "id": "20",
+    "title": "External SSD 1TB",
+    "price": 129.99,
+    "description": "Portable solid-state drive with USB 3.2 Gen 2, read speeds up to 1050MB/s.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.9, "count": 150 },
+    "available": true
+  },
+  {
+    "id": "21",
+    "title": "Men's Winter Jacket - Insulated",
+    "price": 189.95,
+    "description": "Water-resistant winter jacket with thermal insulation and removable hood.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 94 },
+    "available": false
+  },
+  {
+    "id": "22",
+    "title": "Women's Ankle Boots - Suede",
+    "price": 99.99,
+    "description": "Chic suede ankle boots with block heel. Comfortable for all-day wear.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 112 },
+    "available": true
+  },
+  {
+    "id": "23",
+    "title": "Diamond Stud Earrings (0.5 ct)",
+    "price": 499.99,
+    "description": "Real diamond stud earrings set in 14k white gold. Certified.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 5.0, "count": 32 },
+    "available": true
+  },
+  {
+    "id": "24",
+    "title": "Smart LED TV 55\" 4K",
+    "price": 449.99,
+    "description": "55-inch 4K Ultra HD Smart TV with HDR and built-in streaming apps.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 260 },
+    "available": false
+  },
+  {
+    "id": "25",
+    "title": "Stainless Steel Water Bottle",
+    "price": 19.99,
+    "description": "Vacuum insulated bottle keeps drinks cold for 24h or hot for 12h. 1L capacity.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.8, "count": 510 },
+    "available": true
+  },
+  {
+    "id": "26",
+    "title": "Yoga Mat - Non Slip",
+    "price": 29.99,
+    "description": "Eco-friendly yoga mat with extra grip and cushioning. Includes carrying strap.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 378 },
+    "available": true
+  },
+  {
+    "id": "27",
+    "title": "Men's Formal Shirt - White",
+    "price": 39.99,
+    "description": "Classic white formal shirt, slim fit, made from wrinkle-resistant fabric.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 143 },
+    "available": true
+  },
+  {
+    "id": "28",
+    "title": "Silk Scarf - Printed",
+    "price": 34.99,
+    "description": "Luxurious silk scarf with vibrant floral print. Adds elegance to any outfit.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 84 },
+    "available": true
+  },
+  {
+    "id": "29",
+    "title": "Pearl Bracelet - Freshwater",
+    "price": 59.99,
+    "description": "Elegant freshwater pearl bracelet with sterling silver clasp.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 57 },
+    "available": true
+  },
+  {
+    "id": "30",
+    "title": "Drone with 4K Camera",
+    "price": 799.99,
+    "description": "Foldable drone with 4K camera, 3-axis gimbal, and 30-min flight time.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 104 },
+    "available": false
+  },
+  {
+    "id": "31",
+    "title": "Electric Kettle - Stainless Steel",
+    "price": 39.99,
+    "description": "1.7L electric kettle with auto shut-off and boil-dry protection. BPA-free.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 295 },
+    "available": true
+  },
+  {
+    "id": "32",
+    "title": "Men's Shorts - Cargo",
+    "price": 29.99,
+    "description": "Comfortable cargo shorts with multiple pockets. Ideal for outdoor activities.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.0, "count": 176 },
+    "available": true
+  },
+  {
+    "id": "33",
+    "title": "Women's Handbag - Tote",
+    "price": 69.99,
+    "description": "Spacious tote bag made from vegan leather. Includes inner pockets.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 203 },
+    "available": true
+  },
+  {
+    "id": "34",
+    "title": "Stainless Steel Watch - Men's",
+    "price": 149.99,
+    "description": "Classic analog watch with stainless steel band and date display. Water-resistant.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 88 },
+    "available": true
+  },
+  {
+    "id": "35",
+    "title": "Graphics Card RTX 3060",
+    "price": 329.99,
+    "description": "NVIDIA GeForce RTX 3060 12GB GDDR6, ray tracing, and DLSS support.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.9, "count": 56 },
+    "available": false
+  },
+  {
+    "id": "36",
+    "title": "Coffee Maker - Programmable",
+    "price": 49.99,
+    "description": "12-cup programmable coffee maker with built-in grinder and reusable filter.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 187 },
+    "available": true
+  },
+  {
+    "id": "37",
+    "title": "Men's Sneakers - White",
+    "price": 69.99,
+    "description": "Classic white sneakers with cushioned insole. Versatile style.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 214 },
+    "available": true
+  },
+  {
+    "id": "38",
+    "title": "Women's Leggings - High Waist",
+    "price": 24.99,
+    "description": "High-waist leggings with tummy control. Perfect for yoga or daily wear.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 430 },
+    "available": true
+  },
+  {
+    "id": "39",
+    "title": "Gold Chain Necklace",
+    "price": 199.99,
+    "description": "14k gold chain necklace, 20 inches long. Hypoallergenic.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 71 },
+    "available": true
+  },
+  {
+    "id": "40",
+    "title": "Bluetooth Earbuds",
+    "price": 59.99,
+    "description": "True wireless earbuds with charging case, touch control, and deep bass.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 589 },
+    "available": true
+  },
+  {
+    "id": "41",
+    "title": "Desk Lamp with Wireless Charger",
+    "price": 39.99,
+    "description": "LED desk lamp with adjustable brightness and built-in 10W wireless charger.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.1, "count": 132 },
+    "available": true
+  },
+  {
+    "id": "42",
+    "title": "Men's Polo Shirt - Black",
+    "price": 29.99,
+    "description": "Classic polo shirt in black, made from breathable cotton blend.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 201 },
+    "available": true
+  },
+  {
+    "id": "43",
+    "title": "Women's Cardigan - Knitted",
+    "price": 49.99,
+    "description": "Soft knitted cardigan with button front. Perfect layering piece.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 97 },
+    "available": true
+  },
+  {
+    "id": "44",
+    "title": "Cubic Zirconia Earrings",
+    "price": 19.99,
+    "description": "Sparkling cubic zirconia stud earrings set in rhodium-plated metal.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.0, "count": 215 },
+    "available": true
+  },
+  {
+    "id": "45",
+    "title": "Smart Home Hub",
+    "price": 89.99,
+    "description": "Voice-controlled smart speaker with built-in hub for smart home devices.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 308 },
+    "available": false
+  },
+  {
+    "id": "46",
+    "title": "Portable Power Bank 20000mAh",
+    "price": 39.99,
+    "description": "High-capacity power bank with dual USB ports and fast charging support.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 627 },
+    "available": true
+  },
+  {
+    "id": "47",
+    "title": "Men's Swim Trunks",
+    "price": 24.99,
+    "description": "Quick-dry swim trunks with mesh lining and side pockets.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 143 },
+    "available": true
+  },
+  {
+    "id": "48",
+    "title": "Women's Bikini Set",
+    "price": 39.99,
+    "description": "Two-piece bikini set with adjustable straps. Available in multiple colors.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.1, "count": 96 },
+    "available": true
+  },
+  {
+    "id": "49",
+    "title": "Silver Cuff Bracelet",
+    "price": 44.99,
+    "description": "Modern silver cuff bracelet with brushed finish. One size fits most.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 58 },
+    "available": true
+  },
+  {
+    "id": "50",
+    "title": "Action Camera 4K",
+    "price": 129.99,
+    "description": "Waterproof action camera with 4K video, built-in stabilization, and Wi-Fi.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.2, "count": 204 },
+    "available": true
+  },
+  {
+    "id": "51",
+    "title": "Slow Cooker - 6 Quart",
+    "price": 49.99,
+    "description": "Programmable slow cooker with digital timer and removable stoneware.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.8, "count": 312 },
+    "available": true
+  },
+  {
+    "id": "52",
+    "title": "Men's Suit - Slim Fit",
+    "price": 299.99,
+    "description": "Two-piece slim fit suit in charcoal gray. Includes blazer and trousers.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 43 },
+    "available": false
+  },
+  {
+    "id": "53",
+    "title": "Women's Blouse - Silk",
+    "price": 59.99,
+    "description": "Elegant silk blouse with V-neck and long sleeves. Lightweight and breathable.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.6, "count": 77 },
+    "available": true
+  },
+  {
+    "id": "54",
+    "title": "Birthstone Ring - Personalized",
+    "price": 89.99,
+    "description": "Sterling silver ring with your chosen birthstone. Adjustable band.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.9, "count": 34 },
+    "available": true
+  },
+  {
+    "id": "55",
+    "title": "E-Reader with Backlight",
+    "price": 119.99,
+    "description": "6-inch e-reader with adjustable front light and weeks of battery life.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.5, "count": 185 },
+    "available": true
+  },
+  {
+    "id": "56",
+    "title": "Air Purifier for Home",
+    "price": 149.99,
+    "description": "HEPA air purifier with 3 fan speeds, covers up to 300 sq ft.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 96 },
+    "available": true
+  },
+  {
+    "id": "57",
+    "title": "Men's Boots - Waterproof",
+    "price": 119.99,
+    "description": "Durable waterproof boots with slip-resistant sole. Ideal for hiking.",
+    "category": "men's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.7, "count": 121 },
+    "available": true
+  },
+  {
+    "id": "58",
+    "title": "Women's Pajama Set - Cotton",
+    "price": 34.99,
+    "description": "Soft cotton pajama set with short sleeves and shorts. Breathable and comfy.",
+    "category": "women's clothing",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.4, "count": 209 },
+    "available": true
+  },
+  {
+    "id": "59",
+    "title": "Charm Bracelet with Hearts",
+    "price": 29.99,
+    "description": "Cute charm bracelet featuring heart-shaped charms. Adjustable length.",
+    "category": "jewelery",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.1, "count": 142 },
+    "available": true
+  },
+  {
+    "id": "60",
+    "title": "Robot Vacuum Cleaner",
+    "price": 249.99,
+    "description": "Smart robot vacuum with mapping technology, works with Alexa.",
+    "category": "electronics",
+    "image": "https://placehold.co/400x400/2fb515/white?text=L-SHOP&font=montserrat",
+    "rating": { "rate": 4.3, "count": 375 },
+    "available": false
+  }
+]
