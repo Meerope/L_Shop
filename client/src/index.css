@@ -250,3 +250,56 @@ input:focus, select:focus, textarea:focus {
   color: #155724;
   border: 1px solid #c3e6cb;
 }
+
+.product-card {
+  position: relative;
+}
+
+.recommended-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #28a745;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+.like-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  font-size: 1.1rem;
+  padding: 0;
+  color: #ccc;
+  line-height: 1;
+}
+
+.like-button:hover {
+  background-color: #ffeef0;
+  border-color: #ffc0c7;
+  transform: scale(1.1);
+  color: #ff4757;
+}
+
+.like-button.liked {
+  background-color: #fff0f1;
+  border-color: #ffa3b1;
+  color: #e44d26;
+}

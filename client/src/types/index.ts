@@ -23,6 +23,12 @@ export interface Product {
   available: boolean;
   tags?: string[];
   comments?: Comment[];
+  isRecommended?: boolean;
+}
+
+export interface RecommendedTag {
+  tag: string;
+  likedAt: string;
 }
 
 export interface User {
@@ -32,7 +38,7 @@ export interface User {
   email: string;
   phone: string;
   role?: 'user' | 'host' | 'manager';
-  recommendedTags?: string[];
+  recommendedTags?: RecommendedTag[];
 }
 
 export interface BasketProduct {

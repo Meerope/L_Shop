@@ -7,8 +7,8 @@ import { useNavigate } from 'react-router-dom';
 import { Product } from '../types';
 
 const Home: React.FC = () => {
-  const { products, loading, error } = useProducts();
-  const { user } = useAuth();
+  const { products, loading, error, refreshProducts } = useProducts();
+  const { user, refreshUser } = useAuth();
   const { items, addToCart, removeFromCart } = useCart();
   const { t } = useLanguage();
   const navigate = useNavigate();
@@ -60,6 +60,24 @@ const Home: React.FC = () => {
     addToCart(product);
   };
 
+  const handleLikeClick = async (productId: string) => {
+    if (!user) {
+      navigate('/register');
+      return;
+    }
+    try {
+      const res = await fetch(`/api/products/${productId}/like`, {
+        method: 'POST'
+      });
+      if (res.ok) {
+        await refreshUser();
+        await refreshProducts();
+      }
+    } catch (err) {
+      console.error('Failed to like product:', err);
+    }
+  };
+
   if (loading) return <div style={{ textAlign: 'center', padding: '3rem' }}>Загрузка каталога товаров...</div>;
   if (error) return <div className="alert alert-danger" style={{ margin: '2rem' }}>Ошибка: {error}</div>;
 
@@ -108,9 +126,35 @@ const Home: React.FC = () => {
       <div className="product-grid">
         {filteredProducts.map(product => {
           const count = getProductCount(product.id);
+          const isLiked = !!(
+            user &&
+            product.tags &&
+            user.recommendedTags &&
+            product.tags.some(t =>
+              user.recommendedTags?.some(rt => {
+                if (rt.tag !== t) return false;
+                const now = new Date().getTime();
+                const likedTime = new Date(rt.likedAt).getTime();
+                return (now - likedTime) < 3 * 24 * 60 * 60 * 1000;
+              })
+            )
+          );
           
           return (
             <div key={product.id} className="product-card">
+              {product.isRecommended && (
+                <span className="recommended-badge">{t('catalog.recommended')}</span>
+              )}
+              <button
+                className={`like-button ${isLiked ? 'liked' : ''}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleLikeClick(product.id);
+                }}
+                title={t('catalog.like')}
+              >
+                ❤
+              </button>
               <img src={product.image} alt={product.title} />
               <h3 data-title={product.title}>{product.title}</h3>
               <p>{product.description}</p>
