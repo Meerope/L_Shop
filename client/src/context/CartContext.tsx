@@ -14,11 +14,23 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+/**
+ * Cart Context Provider component.
+ * Retrieves the user's cart from the backend, manages additions/deletions,
+ * and tracks the order subtotal.
+ * 
+ * @param {Object} props - React props.
+ * @param {ReactNode} props.children - Child React nodes.
+ * @returns {JSX.Element} Cart provider component.
+ */
 export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const [items, setItems] = useState<BasketProduct[]>([]);
   const [loading, setLoading] = useState(false);
 
+  /**
+   * Fetches the cart items from backend.
+   */
   const fetchCart = async () => {
     setLoading(true);
     try {
@@ -42,6 +54,11 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [user]);
 
+  /**
+   * Adds an item to the cart, sending an API call to the backend.
+   * 
+   * @param {Product} product - Product to add.
+   */
   const addToCart = async (product: Product) => {
     if (!user) return;
     try {
@@ -59,6 +76,11 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  /**
+   * Decrements the quantity of an item in the cart.
+   * 
+   * @param {string} productId - The ID of the product.
+   */
   const removeFromCart = async (productId: string) => {
     try {
       const res = await fetch('/api/basket/remove', {
@@ -75,6 +97,11 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  /**
+   * Completely deletes a product item from the cart.
+   * 
+   * @param {string} productId - The ID of the product.
+   */
   const deleteFromCart = async (productId: string) => {
     try {
       const res = await fetch('/api/basket/delete', {
@@ -91,6 +118,9 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  /**
+   * Resets local cart items array to empty.
+   */
   const clearCart = () => setItems([]);
 
   const totalAmount = items.reduce((sum, item) => sum + (item.product.price * item.count), 0);
@@ -102,6 +132,12 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   );
 };
 
+/**
+ * Custom hook to consume the CartContext state and operations.
+ * Must be used inside a CartProvider.
+ * 
+ * @returns {CartContextType} Cart state and operations.
+ */
 export const useCart = () => {
   const context = useContext(CartContext);
   if (context === undefined) {

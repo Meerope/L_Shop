@@ -11,10 +11,23 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/**
+ * Authentication Context Provider.
+ * Fetches the currently logged-in user on app mount, keeps auth state,
+ * and exposes login, register, and logout handlers.
+ * 
+ * @param {Object} props - React props.
+ * @param {ReactNode} props.children - Child React nodes.
+ * @returns {JSX.Element} Auth provider component.
+ */
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
+  /**
+   * Tries to fetch session profile data from backend.
+   * If successful, user state is set; otherwise user state is cleared.
+   */
   const fetchCurrentUser = async () => {
     try {
       const res = await fetch('/api/auth/me');
@@ -35,6 +48,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     fetchCurrentUser();
   }, []);
 
+  /**
+   * Log in using login credentials.
+   * 
+   * @param {LoginCredentials} credentials - User credentials (login, password).
+   * @throws {Error} If credentials validation or request fails.
+   */
   const login = async (credentials: LoginCredentials) => {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
@@ -50,6 +69,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  /**
+   * Register a new user in the system.
+   * 
+   * @param {RegisterData} userData - Registration fields (login, name, email, phone, password).
+   * @throws {Error} If registration fails.
+   */
   const register = async (userData: RegisterData) => {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
@@ -65,6 +90,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  /**
+   * Logs out the user by clearing session cookie and state.
+   */
   const logout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
@@ -82,6 +110,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   );
 };
 
+/**
+ * Custom hook to consume the AuthContext state and handlers.
+ * Must be used inside an AuthProvider.
+ * 
+ * @returns {AuthContextType} Auth state and helper functions.
+ */
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
