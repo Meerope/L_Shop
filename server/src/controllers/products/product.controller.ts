@@ -124,3 +124,85 @@ export const likeProduct = catchAsync(async (req: Request, res: Response) => {
     await writeJSON(DB_PATHS.USERS, users);
     return res.json({ message: "product liked", recommendedTags: user.recommendedTags });
 });
+
+/**
+ * Creates a new product.
+ */
+export const createProduct = catchAsync(async (req: Request, res: Response) => {
+    const { title, price, description, category, image, available, tags } = req.body;
+
+    if (!title || price === undefined || !description || !category) {
+        return res.status(400).json({ message: "Missing required fields" });
+    }
+
+    const products = await readJSON<Product[]>(DB_PATHS.PRODUCTS);
+    
+    // Generate unique numeric ID as string for consistency
+    const nextId = (Math.max(...products.map(p => Number(p.id) || 0), 0) + 1).toString();
+
+    const newProduct: Product = {
+        id: nextId,
+        title,
+        price: Number(price),
+        description,
+        category,
+        image: image || "https://placehold.co/200x200?text=Product",
+        rating: { rate: 0, count: 0 },
+        available: available !== undefined ? Boolean(available) : true,
+        tags: Array.isArray(tags) ? tags : [],
+        comments: []
+    };
+
+    products.push(newProduct);
+    await writeJSON(DB_PATHS.PRODUCTS, products);
+
+    return res.status(201).json(newProduct);
+});
+
+/**
+ * Updates an existing product details.
+ */
+export const updateProduct = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const { title, price, description, category, image, available, tags } = req.body;
+
+    const products = await readJSON<Product[]>(DB_PATHS.PRODUCTS);
+    const productIndex = products.findIndex(p => p.id === id);
+
+    if (productIndex === -1) {
+        return res.status(404).json({ message: "Product not found" });
+    }
+
+    const product = products[productIndex];
+
+    if (title !== undefined) product.title = title;
+    if (price !== undefined) product.price = Number(price);
+    if (description !== undefined) product.description = description;
+    if (category !== undefined) product.category = category;
+    if (image !== undefined) product.image = image;
+    if (available !== undefined) product.available = Boolean(available);
+    if (tags !== undefined) product.tags = Array.isArray(tags) ? tags : [];
+
+    await writeJSON(DB_PATHS.PRODUCTS, products);
+    return res.json(product);
+});
+
+/**
+ * Deletes a product from database.
+ */
+export const deleteProduct = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params;
+
+    const products = await readJSON<Product[]>(DB_PATHS.PRODUCTS);
+    const productIndex = products.findIndex(p => p.id === id);
+
+    if (productIndex === -1) {
+        return res.status(404).json({ message: "Product not found" });
+    }
+
+    products.splice(productIndex, 1);
+    await writeJSON(DB_PATHS.PRODUCTS, products);
+
+    return res.json({ message: "Product deleted successfully" });
+});
+
