@@ -20,6 +20,8 @@ const Home: React.FC = () => {
 
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
+  const [reviewText, setReviewText] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
 
   // Apply filters and sorting client-side for immediate reaction
   useEffect(() => {
@@ -80,7 +82,38 @@ const Home: React.FC = () => {
   };
 
   const toggleReviews = (productId: string) => {
-    setExpandedProductId(prev => prev === productId ? null : productId);
+    if (expandedProductId === productId) {
+      setExpandedProductId(null);
+    } else {
+      setExpandedProductId(productId);
+      setReviewText('');
+      setReviewRating(5);
+    }
+  };
+
+  const handleReviewSubmit = async (e: React.FormEvent, productId: string) => {
+    e.preventDefault();
+    if (!reviewText.trim()) return;
+
+    try {
+      const res = await fetch(`/api/products/${productId}/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: reviewText, rating: reviewRating })
+      });
+
+      if (res.ok) {
+        setReviewText('');
+        setReviewRating(5);
+        refreshProducts();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        alert(data.message || 'Ошибка отправки отзыва / Failed to submit review');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Ошибка соединения / Network error');
+    }
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '3rem' }}>Загрузка каталога товаров...</div>;
@@ -194,6 +227,37 @@ const Home: React.FC = () => {
                           <div className="review-date">{new Date(c.date).toLocaleDateString()}</div>
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {user ? (
+                    <form onSubmit={(e) => handleReviewSubmit(e, product.id)} className="review-form">
+                      <strong style={{ display: 'block', marginBottom: '0.2rem' }}>{t('reviews.write')}</strong>
+                      <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+                        <label>{t('reviews.rating')}:</label>
+                        <select 
+                          value={reviewRating} 
+                          onChange={(e) => setReviewRating(Number(e.target.value))}
+                        >
+                          {[5, 4, 3, 2, 1].map(n => (
+                            <option key={n} value={n}>{n} ★</option>
+                          ))}
+                        </select>
+                      </div>
+                      <textarea 
+                        placeholder={t('reviews.text_placeholder')} 
+                        value={reviewText}
+                        onChange={(e) => setReviewText(e.target.value)}
+                        required
+                        rows={2}
+                      />
+                      <button type="submit" className="btn-primary" style={{ padding: '0.4rem', fontSize: '0.85rem' }}>
+                        {t('reviews.submit')}
+                      </button>
+                    </form>
+                  ) : (
+                    <div style={{ textAlign: 'center', marginTop: '0.8rem', color: 'var(--text-muted)' }}>
+                      {t('reviews.only_auth')}
                     </div>
                   )}
                 </div>
