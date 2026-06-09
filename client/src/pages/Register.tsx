@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from 'react-router-dom';
 
 const Register: React.FC = () => {
@@ -13,6 +14,7 @@ const Register: React.FC = () => {
   });
   const [error, setError] = useState<string | null>(null);
   const { login, register } = useAuth();
+  const { t, locale } = useLanguage();
   const navigate = useNavigate();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,14 +35,14 @@ const Register: React.FC = () => {
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError('Произошла непредвиденная ошибка');
+        setError(locale === 'ru' ? 'Произошла непредвиденная ошибка' : 'An unexpected error occurred');
       }
     }
   };
 
   return (
     <div style={{ maxWidth: '400px', margin: '3rem auto', padding: '2rem', background: 'white', borderRadius: '8px', boxShadow: 'var(--shadow)', border: '1px solid var(--border-color)' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>{isLogin ? 'Вход' : 'Регистрация'}</h2>
+      <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>{isLogin ? t('auth.login') : t('auth.register')}</h2>
       
       {error && (
         <div className="alert alert-danger" style={{ marginBottom: '1rem' }}>
@@ -50,11 +52,11 @@ const Register: React.FC = () => {
       
       <form onSubmit={handleSubmit} data-registration={!isLogin ? "true" : undefined} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div className="form-group">
-          <label>Логин</label>
+          <label>{t('auth.login_label')}</label>
           <input 
             type="text" 
             name="login" 
-            placeholder="Ваш логин" 
+            placeholder={locale === 'ru' ? 'Ваш логин' : 'Your username'} 
             value={formData.login} 
             onChange={handleChange} 
             required 
@@ -62,7 +64,7 @@ const Register: React.FC = () => {
         </div>
         
         <div className="form-group">
-          <label>Пароль</label>
+          <label>{t('auth.password_label')}</label>
           <input 
             type="password" 
             name="password" 
@@ -76,18 +78,18 @@ const Register: React.FC = () => {
         {!isLogin && (
           <>
             <div className="form-group">
-              <label>Имя</label>
+              <label>{t('auth.name_label')}</label>
               <input 
                 type="text" 
                 name="name" 
-                placeholder="Иван Иванов" 
+                placeholder={locale === 'ru' ? 'Иван Иванов' : 'John Doe'} 
                 value={formData.name} 
                 onChange={handleChange} 
                 required 
               />
             </div>
             <div className="form-group">
-              <label>E-mail</label>
+              <label>{t('auth.email_label')}</label>
               <input 
                 type="email" 
                 name="email" 
@@ -98,7 +100,7 @@ const Register: React.FC = () => {
               />
             </div>
             <div className="form-group">
-              <label>Телефон</label>
+              <label>{t('auth.phone_label')}</label>
               <input 
                 type="tel" 
                 name="phone" 
@@ -112,7 +114,7 @@ const Register: React.FC = () => {
         )}
         
         <button type="submit" className="btn-primary" style={{ marginTop: '0.5rem' }}>
-          {isLogin ? 'Войти' : 'Зарегистрироваться'}
+          {isLogin ? t('auth.login') : t('auth.register')}
         </button>
       </form>
       
@@ -121,7 +123,7 @@ const Register: React.FC = () => {
           onClick={() => setIsLogin(!isLogin)} 
           style={{ background: 'none', border: 'none', color: 'var(--primary-color)', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem' }}
         >
-          {isLogin ? "Нет аккаунта? Зарегистрироваться" : "Уже есть аккаунт? Войти"}
+          {isLogin ? t('auth.to_register') : t('auth.to_login')}
         </button>
       </div>
     </div>

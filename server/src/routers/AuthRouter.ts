@@ -104,4 +104,38 @@ router.post('/logout', controller.logout);
  */
 router.get('/me', authMiddleware, controller.getMe);
 
+/**
+ * @openapi
+ * /api/auth/locale:
+ *   get:
+ *     summary: Получение текущей локали пользователя
+ *     description: Возвращает значение локали (ru/en), хранящееся в куках.
+ *     responses:
+ *       200:
+ *         description: Текущая локаль
+ *   post:
+ *     summary: Установка локали пользователя
+ *     description: Сохраняет выбранный язык в сессионную куку.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - locale
+ *             properties:
+ *               locale:
+ *                 type: string
+ *                 enum: [ru, en]
+ *                 example: ru
+ *     responses:
+ *       200:
+ *         description: Локаль успешно сохранена
+ *       400:
+ *         description: Неподдерживаемая локаль
+ */
+router.get('/locale', controller.getLocale);
+router.post('/locale', controller.setLocale);
+
 export default router;

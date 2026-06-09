@@ -137,6 +137,7 @@ export const login = async (req: Request, res: Response) => {
  */
 export const logout = (req: Request, res: Response) => {
     res.clearCookie("session");
+    res.clearCookie("locale");
     return res.json({ message: "logged out" });
 };
 
@@ -155,3 +156,39 @@ export const getMe = (req: Request, res: Response) => {
     const { password, ...userWithoutPassword } = req.user;
     return res.json(userWithoutPassword);
 };
+
+/**
+ * Gets the current user locale from cookies. Defaults to 'ru'.
+ * 
+ * @param {Request} req - Express request.
+ * @param {Response} res - Express response.
+ * @returns {Response} HTTP response with locale name.
+ */
+export const getLocale = (req: Request, res: Response) => {
+    const locale = req.cookies.locale || 'ru';
+    return res.json({ locale });
+};
+
+/**
+ * Sets user locale cookie as a session cookie.
+ * 
+ * @param {Request} req - Express request with locale in body.
+ * @param {Response} res - Express response.
+ * @returns {Response} HTTP response indicating success.
+ */
+export const setLocale = (req: Request, res: Response) => {
+    const { locale } = req.body;
+    if (locale !== 'ru' && locale !== 'en') {
+        return res.status(400).json({ message: "Invalid locale" });
+    }
+    
+    // Set cookie without maxAge -> session cookie (wiped when browser is closed)
+    res.cookie("locale", locale, {
+        httpOnly: false, // Accessible from React to toggle locale easily
+        secure: false,
+        sameSite: 'strict'
+    });
+    
+    return res.json({ locale });
+};
+
